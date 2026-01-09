@@ -1,0 +1,35 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+table {
+    border: 2px solid;
+}
+
+th,
+td {
+    border: 1px solid;
+}
+
+td {
+    padding: 5px;
+}
+
+th {
+    background-color: aliceblue;
+}
+
+.form {
+    margin: 10px;
+    width: 20%;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+input {
+    margin-bottom: 7px;
+}
