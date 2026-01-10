@@ -7,6 +7,10 @@ function Book(id, name, author, year, read) {
     this.author = author;
     this.year = year;
     this.read = read;
+
+    this.toggle = function () {
+        this.read == true ? this.read = false : this.read = true;
+    }
 }
 
 function addBookToLibrary(id, name, author, year, read) {
@@ -19,10 +23,10 @@ function updateBooks() {
 
     myLibrary.map(x => {
         const row = document.createElement("tr");
-        //row.addEventListener("click", clicked);
 
         const idCell = document.createElement("td");
         const nameCell = document.createElement("td");
+        nameCell.addEventListener("click", clicked);
         const authorCell = document.createElement("td");
         const yearCell = document.createElement("td");
         const readCell = document.createElement("td");
@@ -64,15 +68,6 @@ function clicked() {
     }
 }
 
-addBookToLibrary(0, "Test book", "Test author", 2020, true);
-addBookToLibrary(1, "Hobbits", "J.R.R Tolkien", 2023, true);
-addBookToLibrary(2, "1984", "George Orwell", 1949, false);
-addBookToLibrary(3, "Dune", "Frank Herbert", 1965, true);
-addBookToLibrary(4, "The Catcher in the Rye", "J.D. Salinger", 1951, false);
-addBookToLibrary(5, "The Pragmatic Programmer", "Andrew Hunt", 1999, false);
-
-updateBooks();
-
 function getData(e) {
     e.preventDefault();
 
@@ -101,7 +96,8 @@ function toggleRead() {
         }
     }, [0]);
 
-    myLibrary[res].read == true ? myLibrary[res].read = false : myLibrary[res].read = true;
+    myLibrary[res].toggle();
+    //myLibrary[res].read == true ? myLibrary[res].read = false : myLibrary[res].read = true;
 
     if (val == "read") {
         event.target.innerText = "not read";
@@ -110,3 +106,12 @@ function toggleRead() {
         event.target.innerText = "read";
     }
 }
+
+addBookToLibrary(0, "Test book", "Test author", 2020, true);
+addBookToLibrary(1, "Hobbits", "J.R.R Tolkien", 2023, true);
+addBookToLibrary(2, "1984", "George Orwell", 1949, false);
+addBookToLibrary(3, "Dune", "Frank Herbert", 1965, true);
+addBookToLibrary(4, "The Catcher in the Rye", "J.D. Salinger", 1951, false);
+addBookToLibrary(5, "The Pragmatic Programmer", "Andrew Hunt", 1999, false);
+
+updateBooks();
