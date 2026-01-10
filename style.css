@@ -5,6 +5,7 @@
 
 table {
     border: 2px solid;
+    text-align: center;
 }
 
 th,
@@ -32,4 +33,8 @@ form {
 
 input {
     margin-bottom: 7px;
+}
+
+span {
+    font-weight: bold;
 }

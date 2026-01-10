@@ -1,61 +1,76 @@
 const myLibrary = [];
 
 
-function Book(id, name, author, year) {
+function Book(id, name, author, year, read) {
     this.id = id;
     this.name = name;
     this.author = author;
     this.year = year;
+    this.read = read;
 }
 
-function addBookToLibrary(id, name, author, year) {
-    let book = new Book(id, name, author, year);
+function addBookToLibrary(id, name, author, year, read) {
+    let book = new Book(id, name, author, year, read);
     myLibrary.push(book);
 }
 
 function updateBooks() {
     document.querySelector("tbody").innerHTML = "";
-    const row = document.createElement("tr");
-
-    const idCell = document.createElement("th");
-    const nameCell = document.createElement("th");
-    const authorCell = document.createElement("th");
-    const yearCell = document.createElement("th");
-
-    idCell.innerText = "ID";
-    nameCell.innerText = "Name";
-    authorCell.innerText = "Author";
-    yearCell.innerText = "Year Written";
-
-    document.querySelector("tbody").appendChild(row);
-    row.appendChild(idCell);
-    row.appendChild(nameCell);
-    row.appendChild(authorCell);
-    row.appendChild(yearCell);
 
     myLibrary.map(x => {
         const row = document.createElement("tr");
+        //row.addEventListener("click", clicked);
 
         const idCell = document.createElement("td");
         const nameCell = document.createElement("td");
         const authorCell = document.createElement("td");
         const yearCell = document.createElement("td");
+        const readCell = document.createElement("td");
+        readCell.addEventListener("click", toggleRead);
 
         idCell.innerText = x.id;
         nameCell.innerText = x.name;
         authorCell.innerText = x.author;
         yearCell.innerText = x.year;
+        x.read ? readCell.innerText = "read" : readCell.innerText = "not read";
 
         document.querySelector("tbody").appendChild(row);
         row.appendChild(idCell);
         row.appendChild(nameCell);
         row.appendChild(authorCell);
         row.appendChild(yearCell);
+        row.appendChild(readCell);
     });
 }
 
-addBookToLibrary(0, "Test book", "Test author", 2020);
-addBookToLibrary(1, "Hobbits", "J.R.R Tolkien", 2023);
+//Gets the event that triggered the function and removes the corresponding node
+function clicked() {
+    const rem = event.target.parentElement;
+    rem.remove();
+
+    //remove the book from the array myLibrary
+    const val = parseInt(event.target.parentElement.cells[0].innerText);
+
+    //Finds the index position within the array
+    let index;
+    myLibrary.reduce((accumulator, x, i, array) => {
+        if (x.id == val) {
+            index = i;
+        }
+    }, [0]);
+
+    if (index > -1) { // only splice array when item is found
+        myLibrary.splice(index, 1); // 2nd parameter means remove one item only
+    }
+}
+
+addBookToLibrary(0, "Test book", "Test author", 2020, true);
+addBookToLibrary(1, "Hobbits", "J.R.R Tolkien", 2023, true);
+addBookToLibrary(2, "1984", "George Orwell", 1949, false);
+addBookToLibrary(3, "Dune", "Frank Herbert", 1965, true);
+addBookToLibrary(4, "The Catcher in the Rye", "J.D. Salinger", 1951, false);
+addBookToLibrary(5, "The Pragmatic Programmer", "Andrew Hunt", 1999, false);
+
 updateBooks();
 
 function getData(e) {
@@ -73,7 +88,25 @@ function getData(e) {
     document.querySelector('input[name="name"]').value = "";
     document.querySelector('input[name="author"]').value = "";
     document.querySelector('input[name="year"]').value = "";
+}
 
 
+function toggleRead() {
+    const val = event.target.innerText;
+    const id = parseInt(event.target.parentElement.cells[0].innerText);
+    let res;
+    myLibrary.reduce((accumulator, x, i, array) => {
+        if (x.id == id) {
+            res = i;
+        }
+    }, [0]);
 
+    myLibrary[res].read == true ? myLibrary[res].read = false : myLibrary[res].read = true;
+
+    if (val == "read") {
+        event.target.innerText = "not read";
+    }
+    else {
+        event.target.innerText = "read";
+    }
 }
