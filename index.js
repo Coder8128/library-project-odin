@@ -14,6 +14,25 @@ function addBookToLibrary(id, name, author, year) {
 }
 
 function updateBooks() {
+    document.querySelector("tbody").innerHTML = "";
+    const row = document.createElement("tr");
+
+    const idCell = document.createElement("th");
+    const nameCell = document.createElement("th");
+    const authorCell = document.createElement("th");
+    const yearCell = document.createElement("th");
+
+    idCell.innerText = "ID";
+    nameCell.innerText = "Name";
+    authorCell.innerText = "Author";
+    yearCell.innerText = "Year Written";
+
+    document.querySelector("tbody").appendChild(row);
+    row.appendChild(idCell);
+    row.appendChild(nameCell);
+    row.appendChild(authorCell);
+    row.appendChild(yearCell);
+
     myLibrary.map(x => {
         const row = document.createElement("tr");
 
@@ -38,3 +57,23 @@ function updateBooks() {
 addBookToLibrary(0, "Test book", "Test author", 2020);
 addBookToLibrary(1, "Hobbits", "J.R.R Tolkien", 2023);
 updateBooks();
+
+function getData(e) {
+    e.preventDefault();
+
+    let one = document.querySelectorAll('input[name="id"]')[0].value;
+    let two = document.querySelectorAll('input[name="name"]')[0].value;
+    let three = document.querySelectorAll('input[name="author"]')[0].value;
+    let four = document.querySelectorAll('input[name="year"]')[0].value;
+
+    addBookToLibrary(one, two, three, four);
+    updateBooks();
+
+    document.querySelector('input[name="id"]').value = "";
+    document.querySelector('input[name="name"]').value = "";
+    document.querySelector('input[name="author"]').value = "";
+    document.querySelector('input[name="year"]').value = "";
+
+
+
+}
