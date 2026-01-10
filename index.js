@@ -1,6 +1,7 @@
 const myLibrary = [];
 
 
+//Book constructor
 function Book(id, name, author, year, read) {
     this.id = id;
     this.name = name;
@@ -13,11 +14,13 @@ function Book(id, name, author, year, read) {
     }
 }
 
+//Book object creation function
 function addBookToLibrary(id, name, author, year, read) {
     let book = new Book(id, name, author, year, read);
     myLibrary.push(book);
 }
 
+//Builds the table structure from ground up with the updated book library array
 function updateBooks() {
     document.querySelector("tbody").innerHTML = "";
 
@@ -45,6 +48,13 @@ function updateBooks() {
         row.appendChild(yearCell);
         row.appendChild(readCell);
     });
+
+    var elements = document.getElementsByTagName("input");
+    for (var i = 0; i < elements.length; i++) {
+        if (elements[i].type == "text" || elements[i].type == "number") {
+            elements[i].value = "";
+        }
+    }
 }
 
 //Gets the event that triggered the function and removes the corresponding node
@@ -78,14 +88,10 @@ function getData(e) {
 
     addBookToLibrary(one, two, three, four);
     updateBooks();
-
-    document.querySelector('input[name="id"]').value = "";
-    document.querySelector('input[name="name"]').value = "";
-    document.querySelector('input[name="author"]').value = "";
-    document.querySelector('input[name="year"]').value = "";
 }
 
 
+//Toggles the read status of a book
 function toggleRead() {
     const val = event.target.innerText;
     const id = parseInt(event.target.parentElement.cells[0].innerText);
@@ -97,7 +103,6 @@ function toggleRead() {
     }, [0]);
 
     myLibrary[res].toggle();
-    //myLibrary[res].read == true ? myLibrary[res].read = false : myLibrary[res].read = true;
 
     if (val == "read") {
         event.target.innerText = "not read";
@@ -108,10 +113,10 @@ function toggleRead() {
 }
 
 addBookToLibrary(0, "Test book", "Test author", 2020, true);
-addBookToLibrary(1, "Hobbits", "J.R.R Tolkien", 2023, true);
-addBookToLibrary(2, "1984", "George Orwell", 1949, false);
-addBookToLibrary(3, "Dune", "Frank Herbert", 1965, true);
-addBookToLibrary(4, "The Catcher in the Rye", "J.D. Salinger", 1951, false);
-addBookToLibrary(5, "The Pragmatic Programmer", "Andrew Hunt", 1999, false);
+addBookToLibrary(3922, "The Hobbit", "J.R.R Tolkien", 1937, true);
+addBookToLibrary(8435, "1984", "George Orwell", 1949, false);
+addBookToLibrary(2234, "Dune", "Frank Herbert", 1965, true);
+addBookToLibrary(2794, "The Catcher in the Rye", "J.D. Salinger", 1951, false);
+addBookToLibrary(8494, "The Pragmatic Programmer", "Andrew Hunt", 1999, false);
 
 updateBooks();

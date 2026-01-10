@@ -12,20 +12,20 @@
     <div class="container">
         <h1>Add a book</h1>
         <div class="form">
-            <form action="" method="post">
+            <form onsubmit="getData(event)" action="post" method="post">
                 <label for="ID">Id: </label>
-                <input id="ID" type="text" name="id">
+                <input id="ID" type="number" name="id" required />
 
                 <label for="name">Name: </label>
-                <input id="name" type="text" name="name">
+                <input id="name" type="text" name="name" required />
 
                 <label for="author">Author: </label>
-                <input id="author" type="text" name="author">
+                <input id="author" type="text" name="author" required />
 
                 <label for="year">Year: </label>
-                <input id="year" type="text" name="year">
+                <input id="year" type="number" name="year" required />
 
-                <input type="submit" onclick="getData(event)" class="submit">
+                <input type="submit" class="submit">
             </form>
         </div>
         <h1>List of all books</h1>
