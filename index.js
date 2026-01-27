@@ -2,14 +2,17 @@ const myLibrary = [];
 
 //new change
 //Book constructor
-function Book(id, name, author, year, read) {
-    this.id = id;
-    this.name = name;
-    this.author = author;
-    this.year = year;
-    this.read = read;
+class Book {
+    constructor(id, name, author, year, read) {
+        this.id = id;
+        this.name = name;
+        this.author = author;
+        this.year = year;
+        this.read = read;
+    }
 
-    this.toggle = function () {
+
+    toggle = function () {
         this.read == true ? this.read = false : this.read = true;
     }
 }
